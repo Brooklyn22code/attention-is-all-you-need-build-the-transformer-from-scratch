@@ -158,17 +158,54 @@ def build_position_index_column(max_len):
         float_tensor.append([float(i)])
     return torch.tensor(float_tensor)
 
-# Step 10 - fill_even_indices_with_sin (not yet solved)
-# TODO: implement
+# Step 10 - fill_even_indices_with_sin
+import torch
 
-# Step 11 - fill_odd_indices_with_cos (not yet solved)
-# TODO: implement
+def fill_even_indices_with_sin(pe, position, div_term):
+    """Fill even feature indices of pe with sin(position * div_term)."""
 
-# Step 12 - build_sinusoidal_positional_encoding (not yet solved)
-# TODO: implement
+    pe[:, 0::2] = torch.sin(position * div_term)
 
-# Step 13 - add_positional_encoding_to_embeddings (not yet solved)
-# TODO: implement
+    return pe
+
+# Step 11 - fill_odd_indices_with_cos
+import torch
+
+def fill_odd_indices_with_cos(pe, position, div_term):
+    """Fill even feature indices of pe with sin(position * div_term)."""
+
+    pe[:, 1::2] = torch.cos(position * div_term)
+
+    return pe
+
+# Step 12 - build_sinusoidal_positional_encoding
+import torch
+
+def build_sinusoidal_positional_encoding(max_len, d_model):
+
+    # Create an empty matrix
+    pe = torch.zeros(max_len, d_model, dtype=torch.float32)
+
+    # Calculate frequencies
+    div_term = compute_positional_div_term(d_model)
+
+    # Generate position column
+    position = build_position_index_column(max_len)
+
+    # Fill even columns with sine
+    pe = fill_even_indices_with_sin(pe, position, div_term)
+
+    # Fill odd columns with cosine
+    pe = fill_odd_indices_with_cos(pe, position, div_term)
+
+    return pe
+
+# Step 13 - add_positional_encoding_to_embeddings
+import torch
+
+def add_positional_encoding_to_embeddings(embedded_batch, positional_encoding):
+    sequence_length = embedded_batch.shape[1]
+    return embedded_batch + positional_encoding[:sequence_length].unsqueeze(0)
 
 # Step 14 - build_padding_mask (not yet solved)
 # TODO: implement
