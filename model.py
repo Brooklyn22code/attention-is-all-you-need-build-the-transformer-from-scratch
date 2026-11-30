@@ -223,8 +223,25 @@ def build_padding_mask(token_ids, pad_id):
 
     return torch.tensor(mask).unsqueeze(1).unsqueeze(1)
 
-# Step 15 - build_causal_mask (not yet solved)
-# TODO: implement
+# Step 15 - build_causal_mask
+import torch
+
+def build_causal_mask(seq_len):
+    mask = []
+    for _ in range(seq_len):
+        mask.append([])
+
+    t_num = 1
+
+    for l in mask:
+        for t in range(t_num): 
+            l.append(True)
+        for f in range(seq_len-t_num):
+            l.append(False)
+        
+        t_num += 1
+    
+    return torch.tensor(mask).unsqueeze(0).unsqueeze(0)
 
 # Step 16 - combine_padding_and_causal_masks (not yet solved)
 # TODO: implement
