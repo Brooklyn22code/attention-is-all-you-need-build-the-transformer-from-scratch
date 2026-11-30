@@ -268,8 +268,16 @@ import torch
 def mask_attention_scores_with_neg_inf(scores, mask):
     return torch.where(mask, scores, float("-inf"))
 
-# Step 20 - softmax_attention_weights (not yet solved)
-# TODO: implement
+# Step 20 - softmax_attention_weights
+import torch
+
+def softmax_attention_weights(scores: torch.Tensor) -> torch.Tensor:
+    # Replace -inf with a safe value for fully masked rows before softmax.
+    all_masked = torch.isneginf(scores).all(dim=-1, keepdim=True)
+    safe_scores = scores.masked_fill(all_masked, 0.0)
+
+    weights = torch.softmax(safe_scores, dim=-1)
+    return weights.masked_fill(all_masked, 0.0)
 
 # Step 21 - apply_attention_weights_to_values (not yet solved)
 # TODO: implement
