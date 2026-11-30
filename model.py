@@ -207,8 +207,21 @@ def add_positional_encoding_to_embeddings(embedded_batch, positional_encoding):
     sequence_length = embedded_batch.shape[1]
     return embedded_batch + positional_encoding[:sequence_length].unsqueeze(0)
 
-# Step 14 - build_padding_mask (not yet solved)
-# TODO: implement
+# Step 14 - build_padding_mask
+import torch
+
+def build_padding_mask(token_ids, pad_id):
+    """Return a (B, 1, 1, L) bool mask: True where token_ids != pad_id."""
+    mask = []
+
+    for i in range(len(token_ids)):
+        mask.append([])
+
+    for i, id_list in enumerate(token_ids):
+        for id in id_list:
+            mask[i].append(True if id != pad_id else False)
+
+    return torch.tensor(mask).unsqueeze(1).unsqueeze(1)
 
 # Step 15 - build_causal_mask (not yet solved)
 # TODO: implement
