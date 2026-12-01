@@ -285,8 +285,20 @@ import torch
 def apply_attention_weights_to_values(attention_weights, value):
     return attention_weights @ value
 
-# Step 22 - scaled_dot_product_attention (not yet solved)
-# TODO: implement
+# Step 22 - scaled_dot_product_attention
+import torch
+
+def scaled_dot_product_attention(query, key, value, mask=None):
+    scores = compute_raw_attention_scores(query, key)
+    scores = scale_attention_scores(scores, query.size(-1))
+
+    if mask is not None:
+        scores = mask_attention_scores_with_neg_inf(scores, mask)
+
+    attention_weights = softmax_attention_weights(scores)
+    context = apply_attention_weights_to_values(attention_weights, value)
+
+    return context, attention_weights
 
 # Step 23 - split_last_dim_into_heads (not yet solved)
 # TODO: implement
