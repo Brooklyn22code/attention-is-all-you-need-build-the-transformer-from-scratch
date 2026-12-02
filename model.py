@@ -320,8 +320,12 @@ def merge_heads_back_to_model_dim(multi_head_tensor):
     multi_head_tensor = multi_head_tensor.transpose(1, 2)
     return multi_head_tensor.reshape(multi_head_tensor.shape[0], multi_head_tensor.shape[1], multi_head_tensor.shape[2]*multi_head_tensor.shape[3])
 
-# Step 26 - apply_linear_projection (not yet solved)
-# TODO: implement
+# Step 26 - apply_linear_projection
+def apply_linear_projection(x, weight, bias):
+    if bias != None:
+        return x@weight.T + bias
+    else:
+        return x@weight.T
 
 # Step 27 - project_to_query_key_value (not yet solved)
 # TODO: implement
