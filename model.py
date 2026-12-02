@@ -338,9 +338,9 @@ def project_to_query_key_value(x, w_q, b_q, w_k, b_k, w_v, b_v):
     else:
         k = x@w_k.T
     if b_v != None:
-        v = x @w_v.T + b_v
+        v = x@w_v.T + b_v
     else:
-        v = x @w_v.T
+        v = x@w_v.T
 
     return q, k, v
 
