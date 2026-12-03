@@ -415,8 +415,15 @@ def compute_layer_norm_mean_and_variance(x):
     variance = ((x - mean) ** 2).mean(dim=-1, keepdim=True)
     return mean, variance
 
-# Step 36 - normalize_and_scale_with_gamma_beta (not yet solved)
-# TODO: implement
+# Step 36 - normalize_and_scale_with_gamma_beta
+import torch
+
+def normalize_and_scale_with_gamma_beta(x, gamma, beta, eps=1e-5):
+    mean, var = compute_layer_norm_mean_and_variance(x)
+
+    x = (x - mean) / (torch.sqrt(var + eps))
+
+    return x * gamma + beta
 
 # Step 37 - apply_residual_add_and_norm (not yet solved)
 # TODO: implement
