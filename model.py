@@ -390,8 +390,13 @@ def assemble_multi_head_attention_forward(
 
     return merge_heads_and_project_output(context, w_o, None)
 
-# Step 32 - apply_ffn_first_linear_and_relu (not yet solved)
-# TODO: implement
+# Step 32 - apply_ffn_first_linear_and_relu
+import torch
+
+def apply_ffn_first_linear_and_relu(x, w1, b1):
+    x = x @ w1 + b1
+    
+    return torch.relu(x)
 
 # Step 33 - apply_ffn_second_linear (not yet solved)
 # TODO: implement
