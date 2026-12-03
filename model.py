@@ -426,8 +426,6 @@ def normalize_and_scale_with_gamma_beta(x, gamma, beta, eps=1e-5):
     return x * gamma + beta
 
 # Step 37 - apply_residual_add_and_norm
-import torch
-
 def apply_residual_add_and_norm(residual_input, sublayer_output, gamma, beta, eps=1e-5):
     return normalize_and_scale_with_gamma_beta(residual_input + sublayer_output, gamma, beta, eps)
 
